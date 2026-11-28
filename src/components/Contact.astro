@@ -65,7 +65,7 @@ initialWhatsapp.searchParams.set('text', initialMessage);
 
       <label for="contact-email" class="mt-5 flex flex-col gap-2 text-base text-ink-300">
         <span>Tu correo, para responderte</span>
-        <input id="contact-email" data-contact-email name="email" type="email" autocomplete="email" required pattern="[^@\\s]+@(?:[^@\\s.]+\\.)+[^@\\s.]{2,}" aria-describedby="contact-email-error" aria-invalid="false" placeholder="tu@correo.com" class="min-h-12 w-full rounded-md border border-ink-700 bg-ink-950 px-4 py-3 text-base text-ink-100 placeholder:text-ink-400 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" />
+        <input id="contact-email" data-contact-email name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error" aria-invalid="false" placeholder="tu@correo.com" class="min-h-12 w-full rounded-md border border-ink-700 bg-ink-950 px-4 py-3 text-base text-ink-100 placeholder:text-ink-400 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" />
         <div class="contact-notice" data-email-error-row data-visible="false" aria-hidden="true" inert>
           <div><p id="contact-email-error" data-email-error class="m-0 text-sm text-rose-300" role="alert"></p></div>
         </div>

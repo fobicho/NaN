@@ -7,6 +7,7 @@ export const SITE = {
   locale: 'es_CL',
   symbol: '/icon.svg',
   ogImage: '/fobicho-og.png',
+  favicon: '/favicon.svg',
   email: 'fobichin@gmail.com',
 };
 
@@ -22,6 +23,46 @@ export const PINNED: string[] = ['Cytlex'];
 export const PROJECT_MEDIA: Record<string, string> = {
   Cytlex: '/projects/cytlex.svg',
   fiNaNce: '/projects/fiNaNce-mark.png',
+};
+
+export const PROJECT_SCREENSHOTS: Record<string, { src: string; label: string; alt: string }[]> = {
+  Cytlex: [
+    {
+      src: '/projects/cytlex/01-biblioteca.webp',
+      label: 'Biblioteca',
+      alt: 'Biblioteca de Cytlex con una cuadrícula de mangas guardados.',
+    },
+    {
+      src: '/projects/cytlex/02-detalle-manga.webp',
+      label: 'Detalle de manga',
+      alt: 'Ficha de Chainsaw Man en Cytlex con información y capítulos.',
+    },
+    {
+      src: '/projects/cytlex/03-lector.webp',
+      label: 'Lector',
+      alt: 'Lector de Cytlex mostrando una página de manga en blanco y negro.',
+    },
+    {
+      src: '/projects/cytlex/04-mangas.webp',
+      label: 'Mangas',
+      alt: 'Exploración de mangas en Cytlex con una cuadrícula de títulos.',
+    },
+    {
+      src: '/projects/cytlex/05-extensiones.webp',
+      label: 'Extensiones',
+      alt: 'Pantalla de Cytlex con extensiones instaladas y disponibles.',
+    },
+    {
+      src: '/projects/cytlex/06-catalogos.webp',
+      label: 'Catálogo de extensiones',
+      alt: 'Catálogo de extensiones instaladas y disponibles en Cytlex.',
+    },
+    {
+      src: '/projects/cytlex/07-apariencia.webp',
+      label: 'Apariencia',
+      alt: 'Ajustes de apariencia de Cytlex con opciones de idioma, modo y tema.',
+    },
+  ],
 };
 
 /** Repos que no se muestran en el portafolio. */

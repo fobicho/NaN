@@ -28,17 +28,29 @@ async function gh<T>(path: string): Promise<T> {
   const token = import.meta.env.GITHUB_TOKEN || process.env.GITHUB_TOKEN;
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(`${API}${path}`, { headers, signal: AbortSignal.timeout(10000) });
-  if (!res.ok) {
-    const detail = (await res.text()).slice(0, 500).replace(/[^\x20-\x7E]/g, '?');
-    const remaining = res.headers.get('x-ratelimit-remaining') ?? 'unknown';
-    const reset = res.headers.get('x-ratelimit-reset') ?? 'unknown';
-    throw new Error(
-      `GitHub API ${path} returned ${res.status}; token=${token ? 'configured' : 'missing'}; ` +
-      `rate-limit-remaining=${remaining}; rate-limit-reset=${reset}; response=${detail}`
-    );
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await fetch(`${API}${path}`, { headers, signal: AbortSignal.timeout(10000) });
+      if (!res.ok) {
+        const detail = (await res.text()).slice(0, 500).replace(/[^\x20-\x7E]/g, '?');
+        const remaining = res.headers.get('x-ratelimit-remaining') ?? 'unknown';
+        const reset = res.headers.get('x-ratelimit-reset') ?? 'unknown';
+        const error = new Error(
+          `GitHub API ${path} returned ${res.status}; token=${token ? 'configured' : 'missing'}; ` +
+          `rate-limit-remaining=${remaining}; rate-limit-reset=${reset}; response=${detail}`
+        );
+        if (res.status < 500 && res.status !== 429) throw error;
+        lastError = error;
+      } else {
+        return res.json();
+      }
+    } catch (error) {
+      lastError = error;
+    }
+    if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 500));
   }
-  return res.json();
+  throw lastError instanceof Error ? lastError : new Error(`GitHub API ${path} failed`);
 }
 
 export async function getProjects(): Promise<Project[]> {
