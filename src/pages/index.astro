@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Contact from '../components/Contact.astro';
 import { getProjects } from '../lib/github';
-import { PINNED, PROJECT_MEDIA, SITE } from '../config';
+import { PINNED, PROJECT_MEDIA, PROJECT_SCREENSHOTS, SITE } from '../config';
 
 let projects: Awaited<ReturnType<typeof getProjects>> = [];
 let error: string | null = null;
@@ -10,7 +10,6 @@ let error: string | null = null;
 try {
   projects = await getProjects();
 } catch (e) {
-  if (!import.meta.env.DEV) throw e;
   error = e instanceof Error ? e.message : String(e);
 }
 
@@ -22,26 +21,8 @@ const publishedCount = projects.length;
 
 <Layout>
   <main id="contenido" class="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12">
-    <section class="hero-stage" aria-label="Presentación">
-      <h1 class="sr-only">fobicho: desarrollo web y software a medida</h1>
-      <div class="hero-bottom">
-        <p class="hero-summary" data-reveal>
-          Páginas web y herramientas a medida.<br />{' '}De la idea inicial a una solución lista para usar.
-        </p>
-        <a href="#contacto" class="hero-action" data-reveal>Conversemos <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <section id="proyectos" class="min-h-svh scroll-mt-0 pb-24 pt-8 sm:pb-32" aria-labelledby="work-title">
-      <div class="mb-10">
-        <div>
-          <h2 id="work-title" class="section-title work-title" data-reveal data-motion="work-title">Proyectos.</h2>
-          <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-300 sm:text-lg" data-reveal style="--reveal-delay:80ms">
-            Ejemplos de páginas y herramientas creadas para resolver necesidades concretas.
-          </p>
-        </div>
-      </div>
-
+    <section id="proyectos" class="hero-stage scroll-mt-0" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero-title">Diseño y desarrollo de páginas web y software</h1>
       {error ? (
         <div class="bg-ink-900/70 p-6 sm:p-8" role="status">
           <p class="text-lg font-medium text-ink-100">No pudimos cargar los proyectos.</p>
@@ -68,7 +49,7 @@ const publishedCount = projects.length;
             </label>
           </div>}
 
-          <div class="grid gap-8 lg:grid-cols-[minmax(15rem,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
+          <div class="project-explorer-grid grid gap-8 lg:grid-cols-[minmax(10rem,0.18fr)_minmax(0,1.25fr)] lg:gap-12">
             <div>
               {projects.length > 4 && <p class="mb-4 text-base text-ink-300" data-project-results role="status" aria-live="polite" aria-atomic="true">
                 {publishedCount} {publishedCount === 1 ? 'proyecto' : 'proyectos'} disponibles
@@ -105,17 +86,50 @@ const publishedCount = projects.length;
             <div class="min-w-0" data-project-panels data-reveal data-motion="project-panels">
               {projects.map((project, index) => {
                 const id = projectId(project.name);
+                const screenshots = PROJECT_SCREENSHOTS[project.name] ?? [];
                 return (
                   <article id={id} data-project-panel={id} class="project-detail" aria-labelledby={`${id}-title`} hidden={index !== featuredIndex}>
-                    <button type="button" data-project-back class="mb-6 inline-flex min-h-11 items-center text-sm text-ink-300 underline decoration-ink-700 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent lg:hidden">
+                    <button type="button" data-project-back hidden class="mb-6 inline-flex min-h-11 items-center text-sm text-ink-300 underline decoration-ink-700 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent lg:hidden">
                       ← Cambiar proyecto
                     </button>
-                    <div class={`project-cover project-cover-${index % 3} ${project.name === 'CodeLens' ? 'project-cover-codelens' : ''}`} aria-hidden="true">
-                      {PROJECT_MEDIA[project.name] && <img src={PROJECT_MEDIA[project.name]} alt="" width="120" height="120" loading="lazy" />}
-                      <strong>{project.name}</strong>
-                    </div>
+                    {screenshots.length ? (
+                      <div class="project-gallery" data-project-gallery>
+                        <figure class="project-gallery-figure">
+                          <div class="project-gallery-frame">
+                            <img
+                              data-project-gallery-image
+                              src={screenshots[0].src}
+                              alt={screenshots[0].alt}
+                              loading={index === featuredIndex ? 'eager' : 'lazy'}
+                              fetchpriority={index === featuredIndex ? 'high' : 'auto'}
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                        <div class="project-gallery-controls" data-project-gallery-controls role="group" aria-label="Capturas del proyecto" hidden>
+                          {screenshots.map((screenshot, screenshotIndex) => (
+                            <button
+                              type="button"
+                              class="project-gallery-choice"
+                              data-gallery-src={screenshot.src}
+                              data-gallery-alt={screenshot.alt}
+                              aria-label={`Mostrar captura: ${screenshot.label}`}
+                              aria-pressed={screenshotIndex === 0 ? 'true' : 'false'}
+                            >
+                              <img src={screenshot.src} alt="" width="160" height="90" loading="lazy" decoding="async" />
+                              <span>{screenshot.label}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div class={`project-cover project-cover-${index % 3} ${project.name === 'CodeLens' ? 'project-cover-codelens' : ''}`} aria-hidden="true">
+                        {PROJECT_MEDIA[project.name] && <img src={PROJECT_MEDIA[project.name]} alt="" width="120" height="120" loading="lazy" />}
+                        <strong>{project.name}</strong>
+                      </div>
+                    )}
                     <div class="project-detail-body">
-                      <h3 id={`${id}-title`} class="sr-only">{project.name}</h3>
+                      <h3 id={`${id}-title`} class={screenshots.length ? 'project-detail-title' : 'sr-only'}>{project.name}</h3>
                       {project.description && <p class="max-w-2xl text-base leading-relaxed text-ink-300 sm:text-lg">{project.description}</p>}
                       <div class="mt-4 flex flex-wrap gap-3">
                         {project.homepage && (
@@ -182,6 +196,50 @@ const publishedCount = projects.length;
     const composer = document.querySelector<HTMLElement>('[data-contact-composer]');
 
     if (explorer) {
+      explorer.querySelectorAll<HTMLElement>('[data-project-gallery]').forEach((gallery) => {
+        const image = gallery.querySelector<HTMLImageElement>('[data-project-gallery-image]');
+        const figure = gallery.querySelector<HTMLElement>('.project-gallery-figure');
+        const controls = gallery.querySelector<HTMLElement>('[data-project-gallery-controls]');
+        const choices = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-src]'));
+        if (!image || !figure || !controls || choices.length < 2) return;
+
+        controls.hidden = false;
+        const updateControls = () => {
+          if (window.matchMedia('(min-width: 1024px)').matches) {
+            const height = figure.getBoundingClientRect().height;
+            if (height) controls.style.height = `${height}px`;
+          } else {
+            controls.style.removeProperty('height');
+          }
+        };
+        new ResizeObserver(updateControls).observe(figure);
+        updateControls();
+
+        choices.forEach((choice) => {
+          choice.addEventListener('click', (event) => {
+            const { gallerySrc, galleryAlt } = choice.dataset;
+            if (!gallerySrc || !galleryAlt) return;
+            image.src = gallerySrc;
+            image.alt = galleryAlt;
+            choices.forEach((item) => item.setAttribute('aria-pressed', String(item === choice)));
+            const choiceBounds = choice.getBoundingClientRect();
+            const controlsBounds = controls.getBoundingClientRect();
+            const verticallyClipped =
+              choiceBounds.top < controlsBounds.top - 1 ||
+              choiceBounds.bottom > controlsBounds.bottom + 1;
+            const shouldAnimate =
+              verticallyClipped &&
+              event.detail > 0 &&
+              !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            choice.scrollIntoView({
+              block: 'nearest',
+              inline: 'nearest',
+              behavior: shouldAnimate ? 'smooth' : 'auto',
+            });
+          });
+        });
+      });
+
       const enhancement = explorer.querySelector<HTMLElement>('[data-enhance-only]');
       const search = explorer.querySelector<HTMLInputElement>('[data-project-search]');
       const items = Array.from(explorer.querySelectorAll<HTMLElement>('[data-project-item]'));
@@ -193,11 +251,16 @@ const publishedCount = projects.length;
       const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es');
       let selectedId = explorer.dataset.initialProject ?? choices[0]?.dataset.projectChoice ?? '';
 
-      const selectProject = (id: string, announce = true, revealPanel = false) => {
+      const selectProject = (id: string, announce = true, revealPanel = false, updateHash = false) => {
         const choice = choices.find((item) => item.dataset.projectChoice === id);
         const panel = panels.find((item) => item.dataset.projectPanel === id);
         if (!choice || !panel) return;
         selectedId = id;
+        const back = panel.querySelector<HTMLButtonElement>('[data-project-back]');
+        if (back) back.hidden = !revealPanel && decodeURIComponent(location.hash.slice(1)) !== id;
+        if (updateHash && location.hash !== `#${id}`) {
+          history.pushState(null, '', `#${id}`);
+        }
         choices.forEach((item) => {
           if (item.dataset.projectChoice === id) item.setAttribute('aria-current', 'true');
           else item.removeAttribute('aria-current');
@@ -249,12 +312,17 @@ const publishedCount = projects.length;
 
       if (choices.length && panels.length) {
         if (enhancement) enhancement.hidden = false;
-        selectProject(selectedId, false);
+        const hashId = decodeURIComponent(location.hash.slice(1));
+        if (panels.some((panel) => panel.dataset.projectPanel === hashId)) {
+          selectProject(hashId, false);
+        } else {
+          selectProject(selectedId, false);
+        }
 
         choices.forEach((choice) => {
           choice.addEventListener('click', (event) => {
             event.preventDefault();
-            selectProject(choice.dataset.projectChoice ?? '', true, true);
+            selectProject(choice.dataset.projectChoice ?? '', true, true, true);
           });
           choice.addEventListener('keydown', (event) => {
             const visibleChoices = choices.filter((item) => !item.closest('[data-project-item]')?.hidden);
@@ -267,8 +335,14 @@ const publishedCount = projects.length;
             else return;
             event.preventDefault();
             visibleChoices[next]?.focus();
-            selectProject(visibleChoices[next]?.dataset.projectChoice ?? '', true, true);
+            selectProject(visibleChoices[next]?.dataset.projectChoice ?? '', true, true, true);
           });
+        });
+        addEventListener('hashchange', () => {
+          const hashId = decodeURIComponent(location.hash.slice(1));
+          if (panels.some((panel) => panel.dataset.projectPanel === hashId)) {
+            selectProject(hashId, true);
+          }
         });
         search?.addEventListener('input', filterProjects);
         explorer.addEventListener('click', (event) => {

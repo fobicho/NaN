@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
     <title>{SITE.name}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, SITE.url)} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={SITE.favicon} />
     <meta name="generator" content={Astro.generator} />
 
     <meta property="og:type" content="website" />
@@ -63,20 +63,21 @@ const year = new Date().getFullYear();
   <body class="min-h-dvh">
     <div class="relative z-10 flex min-h-dvh flex-col">
       <a class="skip-link" href="#contenido">Saltar al contenido</a>
-      <header id="inicio" class="safe-inline mx-auto w-full max-w-[1600px] px-5 pt-6 sm:px-8 sm:pt-8 lg:px-12">
+      <header id="inicio" class="site-header sticky top-0 z-50 w-full border-b border-ink-800 bg-ink-950">
         <div class="flex items-center justify-between gap-5">
           <a
             href="#inicio"
             aria-label={SITE.name}
-            class="inline-flex min-h-11 min-w-11 items-center justify-center transition-opacity hover:opacity-80"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 transition-opacity hover:opacity-80"
           >
             <img
-              src={SITE.symbol}
+              src={SITE.favicon}
               alt=""
               width="48"
               height="48"
-              class="size-12 rounded-xl object-contain"
+              class="size-10 object-contain"
             />
+            <span class="text-lg font-medium text-ink-100">{SITE.name}</span>
           </a>
           <nav aria-label="Navegación principal" class="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm text-ink-300 sm:gap-x-7">
             <a href="#proyectos" class="min-h-11 inline-flex items-center transition-colors hover:text-accent">Proyectos</a>
@@ -121,7 +122,8 @@ const year = new Date().getFullYear();
 
       <footer class="site-footer safe-inline mt-auto px-5 pt-12 pb-8 sm:px-8 sm:pt-16 sm:pb-10 lg:px-12">
         <div class="mx-auto w-full max-w-[1504px]">
-          <div class="flex flex-wrap items-center justify-between gap-5 text-sm text-ink-300">
+          <div aria-hidden="true" class="footer-wordmark select-none" data-reveal data-motion="footer-brand">fobicho</div>
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-5 text-sm text-ink-300">
             <p>© {year} {SITE.name}</p>
             <nav aria-label="Enlaces del pie de página" class="flex flex-wrap items-center gap-x-5 gap-y-2">
               <a href="#sobre-mi" class="transition-colors hover:text-white">Sobre mí</a>

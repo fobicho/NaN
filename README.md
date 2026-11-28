@@ -1,6 +1,6 @@
 # fobicho
 
-Portafolio personal de fobicho, con una sola página estática que presenta proyectos públicos de código abierto y permite contactarme por correo o WhatsApp.
+Portafolio personal de fobicho. Presenta mis proyectos públicos de código abierto y ofrece contacto por correo o WhatsApp.
 
 ## Desarrollo
 
