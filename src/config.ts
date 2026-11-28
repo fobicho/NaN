@@ -1,12 +1,12 @@
 export const SITE = {
-  name: 'NaN',
-  title: 'NaN',
+  name: 'fobicho',
+  title: 'fobicho | Desarrollo web y software a medida en Chile',
   description:
-    'Páginas web y herramientas a medida para resolver necesidades concretas.',
+    'fobicho desarrolla páginas web y herramientas de software a medida en Chile. Conoce proyectos y conversemos sobre tu idea.',
   url: 'https://fobicho.tech',
-  locale: 'es_ES',
-  logo: '/nan-wordmark.png',
-  symbol: '/nan-symbol-mark.png',
+  locale: 'es_CL',
+  symbol: '/icon.svg',
+  ogImage: '/fobicho-og.png',
   email: 'fobichin@gmail.com',
 };
 
@@ -21,7 +21,7 @@ export const PINNED: string[] = ['Cytlex'];
 /** Identidades originales de proyectos disponibles en este equipo. */
 export const PROJECT_MEDIA: Record<string, string> = {
   Cytlex: '/projects/cytlex.svg',
-  fiNaNce: '/nan-symbol-mark.png',
+  fiNaNce: '/projects/fiNaNce-mark.png',
 };
 
 /** Repos que no se muestran en el portafolio. */

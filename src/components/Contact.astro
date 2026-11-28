@@ -2,7 +2,7 @@
 import { SITE, WHATSAPP } from '../config';
 
 const initialMessage = [
-  'Hola, te escribo desde el portafolio de NaN.',
+  `Hola, te escribo desde el portafolio de ${SITE.name}.`,
   'Me gustaría conversar sobre una idea y explorar opciones.',
   '',
   'La idea o problema es: Todavía estoy definiendo la idea.',
@@ -23,7 +23,7 @@ initialWhatsapp.searchParams.set('text', initialMessage);
     </div>
 
     <form action={`https://formsubmit.co/${SITE.email}`} method="POST" novalidate class="bg-ink-900/70 p-6 sm:p-8 lg:mt-8 lg:p-10" data-reveal data-motion="contact-form" style="--reveal-delay:100ms" data-contact-composer data-whatsapp={WHATSAPP} data-email={SITE.email}>
-      <input type="hidden" name="_subject" value="Nueva consulta desde NaN" />
+      <input type="hidden" name="_subject" value={`Nueva consulta desde ${SITE.name}`} />
       <input type="hidden" name="reference" data-project-reference value="" />
       <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <fieldset>
@@ -130,7 +130,7 @@ initialWhatsapp.searchParams.set('text', initialMessage);
       const description = brief?.value.trim() || 'Todavía estoy definiendo la idea.';
       const project = composer?.dataset.projectContext;
       const lines = [
-        `Hola, te escribo desde el portafolio de NaN.`,
+        `Hola, te escribo desde el portafolio de ${SITE.name}.`,
         selectedKind ? `Me interesa conversar sobre ${selectedKind}.` : 'Me gustaría conversar sobre una idea y explorar opciones.',
         '',
         `La idea o problema es: ${description}`,

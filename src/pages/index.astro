@@ -23,7 +23,7 @@ const publishedCount = projects.length;
 <Layout>
   <main id="contenido" class="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12">
     <section class="hero-stage" aria-label="Presentación">
-      <h1 class="hero-brand"><img src={SITE.logo} alt="NaN" width="1056" height="1056" fetchpriority="high" /><span class="sr-only">Páginas web y herramientas hechas para resolver necesidades reales</span></h1>
+      <h1 class="sr-only">fobicho: desarrollo web y software a medida</h1>
       <div class="hero-bottom">
         <p class="hero-summary" data-reveal>
           Páginas web y herramientas a medida.<br />{' '}De la idea inicial a una solución lista para usar.
@@ -145,14 +145,14 @@ const publishedCount = projects.length;
           <span class="about-title-line"><span>Soluciones útiles.</span></span>
         </h2>
         <p class="about-intro" data-reveal data-motion="about-intro">
-          Páginas web y herramientas creadas para resolver lo que necesitas, de principio a fin.
+          Soy fobicho, ingeniero en tecnologías de la información en Chile. Creo páginas web y herramientas a medida, de principio a fin.
         </p>
       </header>
 
       <div class="about-capabilities">
         <div class="about-rail" data-reveal data-motion="about-rail" aria-hidden="true">
           <span class="about-rail-line"></span>
-          <img class="about-mark" src="/nan-symbol-mark.png" alt="" width="128" height="128" loading="lazy" />
+          <img class="about-mark" src={SITE.symbol} alt="" width="128" height="128" loading="lazy" />
         </div>
         <div class="about-grid">
           <article class="about-capability" data-reveal data-motion="about-capability">
@@ -178,29 +178,6 @@ const publishedCount = projects.length;
   </main>
 
   <script>
-    const hero = document.querySelector<HTMLElement>('.hero-stage');
-    const logo = hero?.querySelector<HTMLImageElement>('.hero-brand img');
-    if (hero && logo) {
-      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-      let frame = 0;
-      const updateLogo = () => {
-        frame = 0;
-        const progress = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
-        if (progress === 0 && !logo.classList.contains('logo-scroll-controlled')) return;
-        logo.classList.add('logo-scroll-controlled');
-        logo.style.opacity = String(1 - progress);
-        logo.style.transform = reducedMotion.matches ? 'none' : `translate3d(${Math.round(progress * innerWidth * 0.9)}px, 0, 0)`;
-      };
-      const scheduleLogo = () => {
-        if (!frame) frame = requestAnimationFrame(updateLogo);
-      };
-      if (scrollY > 0) scheduleLogo();
-      addEventListener('scroll', scheduleLogo, { passive: true });
-      addEventListener('resize', scheduleLogo);
-      addEventListener('pageshow', scheduleLogo);
-      reducedMotion.addEventListener('change', scheduleLogo);
-    }
-
     const explorer = document.querySelector<HTMLElement>('[data-project-explorer]');
     const composer = document.querySelector<HTMLElement>('[data-contact-composer]');
 

@@ -1,6 +1,6 @@
-# NaN
+# fobicho
 
-Portafolio personal, con una sola página estática, que presenta mis proyectos públicos de código abierto, y ofrece un medio para contactarme vía correo o WhatsApp.
+Portafolio personal de fobicho, con una sola página estática que presenta proyectos públicos de código abierto y permite contactarme por correo o WhatsApp.
 
 ## Desarrollo
 
