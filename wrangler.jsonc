@@ -1,0 +1,8 @@
+{
+  "name": "nan-portafolio",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./dist"
+  },
+  "previews": {}
+}
